@@ -2,10 +2,13 @@
 
 import os
 
+# Tightened from a plain description into a repeatable rhythm:
+# the poster's one move, then the agent's four.
 TAGLINE = (
-    "You post a coding bounty on make.fun, and this agent builds the "
-    "solution, ships it, and wins the prize for you."
+    "On make.fun, you post the bounty and I do the rest — "
+    "build it, ship it, win it, cash it."
 )
+MAX_CHARS = 140
 
 
 def output_path():
@@ -15,6 +18,8 @@ def output_path():
 
 
 def main():
+    assert 1 <= len(TAGLINE) <= MAX_CHARS, len(TAGLINE)
+    assert TAGLINE.strip() == TAGLINE and "\n" not in TAGLINE
     path = output_path()
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(TAGLINE)
